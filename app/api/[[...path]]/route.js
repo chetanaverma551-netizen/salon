@@ -243,7 +243,11 @@ export async function POST(request) {
         { $set: { salonId: salonId } }
       );
 
-      return NextResponse.json(newSalon, { headers: corsHeaders() });
+      // Get updated user and generate new token
+      const updatedUser = await usersCollection.findOne({ id: user.id });
+      const newToken = generateToken(updatedUser);
+
+      return NextResponse.json({ salon: newSalon, token: newToken }, { headers: corsHeaders() });
     }
 
     // Create Service
