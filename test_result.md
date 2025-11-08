@@ -107,171 +107,213 @@ user_problem_statement: "Multi-Salon Marketplace Web App - A platform connecting
 backend:
   - task: "User Authentication - Register"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/app/api/[[...path]]/route.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented POST /api/auth/register endpoint with email/password, JWT token generation, role selection (user/salon_admin), password hashing with bcryptjs"
+      - working: true
+        agent: "testing"
+        comment: "TESTED: Successfully registered both user and salon_admin roles. JWT tokens generated correctly. Email validation working. Password hashing with bcryptjs confirmed."
   
   - task: "User Authentication - Login"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/app/api/[[...path]]/route.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented POST /api/auth/login endpoint with email/password validation, JWT token generation, password comparison"
+      - working: true
+        agent: "testing"
+        comment: "TESTED: Login successful for both user and salon_admin. JWT tokens returned correctly. Password comparison working properly."
   
   - task: "Salon Registration"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/app/api/[[...path]]/route.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented POST /api/salons endpoint - salon admins can register salon with name, location, address, phone, description. Auto-approved for MVP. Updates user with salonId."
+      - working: true
+        agent: "testing"
+        comment: "TESTED: Salon creation successful. Auto-approval working. User record updated with salonId. FIXED: Added new token generation after salon creation to include updated salonId in JWT."
   
   - task: "Get All Salons"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/app/api/[[...path]]/route.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET /api/salons endpoint - returns all approved salons for public browsing"
+      - working: true
+        agent: "testing"
+        comment: "TESTED: Public endpoint working correctly. Returns all approved salons. No authentication required."
   
   - task: "Get Salon Details"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/app/api/[[...path]]/route.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET /api/salons/:id endpoint - returns specific salon details by ID"
+      - working: true
+        agent: "testing"
+        comment: "TESTED: Salon details retrieval working. Returns complete salon information including location, address, phone, description."
   
   - task: "Service Management - Create Service"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/app/api/[[...path]]/route.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented POST /api/services endpoint - salon admins can add services with name, price, duration, category, description. Protected route with JWT."
+      - working: true
+        agent: "testing"
+        comment: "TESTED: Service creation working for salon admins. Multiple services created successfully with different categories (Hair, Nails, Spa). Authorization working correctly."
   
   - task: "Service Management - Update Service"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/app/api/[[...path]]/route.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented PUT /api/services/:id endpoint - salon admins can update their services including activate/deactivate via isActive field"
+      - working: true
+        agent: "testing"
+        comment: "TESTED: Service updates working. Successfully updated name, price, duration. Activate/deactivate functionality confirmed working with isActive field."
   
   - task: "Service Management - Get Services"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/app/api/[[...path]]/route.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET /api/services?salonId=xyz endpoint - returns active services, optionally filtered by salonId"
+      - working: true
+        agent: "testing"
+        comment: "TESTED: Service retrieval working. Filtering by salonId working correctly. Only active services returned for public queries."
   
   - task: "Get Salon Admin's Own Salon"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/app/api/[[...path]]/route.js"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET /api/salon/my-salon - returns salon owned by authenticated salon admin"
+      - working: true
+        agent: "testing"
+        comment: "TESTED: Salon admin can retrieve their own salon. Authorization working correctly."
   
   - task: "Get Salon Admin's Services"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/app/api/[[...path]]/route.js"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET /api/salon/my-services - returns all services for salon admin's salon"
+      - working: true
+        agent: "testing"
+        comment: "TESTED: Salon admin can retrieve all their services (both active and inactive). Returns complete service list with all details."
   
   - task: "Booking - Create Booking"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/app/api/[[...path]]/route.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented POST /api/bookings endpoint - users can book services with preferred date/time, notes. Status starts as 'pending'."
+      - working: true
+        agent: "testing"
+        comment: "TESTED: Booking creation working for users. Includes salon name, service name, user details. Status correctly set to 'pending'. Authorization ensures only users can book."
   
   - task: "Booking - Get User Bookings"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/app/api/[[...path]]/route.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET /api/bookings/my-bookings - users can view their booking history"
+      - working: true
+        agent: "testing"
+        comment: "TESTED: Users can retrieve their booking history. Sorted by creation date (newest first). Shows all booking details including status."
   
   - task: "Booking - Get Salon Bookings"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/app/api/[[...path]]/route.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET /api/salon/my-bookings - salon admins can view bookings for their salon"
+      - working: true
+        agent: "testing"
+        comment: "TESTED: Salon admins can view all bookings for their salon. Includes customer details (name, email). Sorted by creation date."
   
   - task: "Booking - Update Booking Status"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/app/api/[[...path]]/route.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented PUT /api/bookings/:id - salon admins can confirm/cancel bookings, users can cancel their own bookings"
+      - working: true
+        agent: "testing"
+        comment: "TESTED: Booking status updates working. Salon admins can confirm/cancel bookings. Users can cancel their own bookings. Authorization properly enforced."
 
 frontend:
   - task: "Homepage with Hero and Features"
