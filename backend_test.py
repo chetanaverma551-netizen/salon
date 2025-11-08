@@ -204,10 +204,21 @@ def test_create_salon():
         
         if response.status_code == 200:
             data = response.json()
-            test_data['salon'] = data
-            print_success(f"Salon created successfully: {data['name']}")
-            print_info(f"Salon ID: {data['id']}")
-            print_info(f"Status: {data['status']}")
+            # Update salon data and token if returned
+            if 'salon' in data:
+                test_data['salon'] = data['salon']
+                if 'token' in data:
+                    test_data['salon_admin']['token'] = data['token']
+                    print_info(f"Token updated after salon creation")
+                print_success(f"Salon created successfully: {data['salon']['name']}")
+                print_info(f"Salon ID: {data['salon']['id']}")
+                print_info(f"Status: {data['salon']['status']}")
+            else:
+                # Backward compatibility if response format is old
+                test_data['salon'] = data
+                print_success(f"Salon created successfully: {data['name']}")
+                print_info(f"Salon ID: {data['id']}")
+                print_info(f"Status: {data['status']}")
             return True
         else:
             print_error(f"Salon creation failed: {response.status_code} - {response.text}")
