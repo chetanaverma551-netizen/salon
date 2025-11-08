@@ -403,23 +403,17 @@ frontend:
 metadata:
   created_by: "main_agent"
   version: "1.0"
-  test_sequence: 1
+  test_sequence: 2
   run_ui: false
 
 test_plan:
-  current_focus:
-    - "User Authentication - Register"
-    - "User Authentication - Login"
-    - "Salon Registration"
-    - "Get All Salons"
-    - "Service Management - Create Service"
-    - "Service Management - Update Service"
-    - "Booking - Create Booking"
-    - "Booking - Update Booking Status"
+  current_focus: []
   stuck_tasks: []
-  test_all: true
+  test_all: false
   test_priority: "high_first"
 
 agent_communication:
   - agent: "main"
     message: "Initial MVP implementation complete. Full multi-salon marketplace with authentication, salon registration, service management (CRUD + activate/deactivate), and booking system. Backend API uses MongoDB, JWT auth, role-based access control. Please test all backend endpoints thoroughly - auth flow, salon registration, service CRUD, booking flow for both users and salon admins."
+  - agent: "testing"
+    message: "Backend testing complete. All 22 tests passed (100%). CRITICAL FIX APPLIED: Salon creation endpoint now returns updated JWT token with salonId to enable immediate service creation. All authentication, salon management, service CRUD (including activate/deactivate), booking flows, and authorization checks working correctly. Ready for frontend integration."
